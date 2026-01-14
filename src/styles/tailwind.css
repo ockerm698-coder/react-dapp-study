@@ -1,0 +1,43 @@
+/**
+ * Tailwind CSS v4 入口文件
+ *
+ * Tailwind CSS v4 使用新的 CSS 语法
+ */
+
+@import "tailwindcss";
+
+/**
+ * 自定义主题配置
+ */
+@theme {
+  --color-primary: #1890ff;
+  --color-primary-hover: #40a9ff;
+  --color-primary-active: #096dd9;
+  --color-dark: #001529;
+  --color-dark-lighter: #002140;
+}
+
+/**
+ * 自定义全局样式
+ */
+@layer base {
+  /* 全局字体设置 */
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+/**
+ * 自定义组件样式
+ */
+@layer components {
+  /* 可以在这里添加自定义的组件样式 */
+}
+
+/**
+ * 自定义工具类
+ */
+@layer utilities {
+  /* 可以在这里添加自定义的工具类 */
+}
+

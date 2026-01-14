@@ -1,0 +1,49 @@
+{
+  "$schema": "https://swc.rs/schema.json",// 指定 SWC 配置文件的 JSON Schema
+  "jsc": { // JavaScript 编译器的配置
+    "parser": { // 解析器选项
+      "syntax": "typescript",// 使用 TypeScript 语法解析
+      "tsx": true,// 启用对 TSX 语法的支持
+      "decorators": true,// 启用对装饰器的支持
+      "dynamicImport": true// 启用对动态导入语法的支持
+    },
+    "transform": {// 代码转换选项
+      "react": {// React 相关的转换选项
+        "runtime": "automatic",// 使用自动运行时（不需要显式导入 React）
+        // 注意：development 和 refresh 由 webpack loader 配置控制
+        // 不同环境会在 webpack.development.js 和 webpack.production.js 中覆盖
+        "pragma": "React.createElement",// 指定 JSX 转换的函数
+        "pragmaFrag": "React.Fragment"// 指定 JSX 片段的函数
+      },
+      "optimizer": {// 代码优化选项
+        "globals": {// 全局变量替换选项
+          "vars": {// 全局变量映射
+            "__DEBUG__": "false"// 将 __DEBUG__ 替换为 false
+          }
+        }
+      },
+      "legacyDecorator": true,// 启用对旧版装饰器的支持
+      "decoratorMetadata": true// 启用装饰器元数据支持
+    },
+    "target": "es2020",// 编译目标为 ES2020
+    "loose": false,// 关闭宽松模式
+    "externalHelpers": true,// 启用外部帮助程序
+    "keepClassNames": true// 保留类名
+  },
+  "module": {// 模块系统配置
+    "type": "es6",// 使用 ES6 模块系统
+    "strict": true,// 启用严格模式
+    "strictMode": true,// 启用严格模式指令
+    "lazy": false,// 禁用懒加载（让 webpack 控制代码分割）
+    "noInterop": false// 启用模块互操作
+  },
+  // 注意：minify 由 webpack loader 配置控制
+  // 开发环境: minify: false, 生产环境: minify: true
+  "sourceMaps": true,// 启用源映射生成
+  "inlineSourcesContent": false,// 不内联源内容
+  "exclude": [// 排除特定文件或目录
+      "node_modules",// 排除 node_modules 目录
+      "dist",// 排除 dist 目录
+      ".git"// 排除 .git 目录
+  ]
+}

@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+# 测试相关
+test-results/
+# e2e 测试报告
+playwright-report/
+# 单元测试覆盖率报告
+coverage/
+# 构建输出
+dist/
+build/
+# 环境变量文件
+.env*
